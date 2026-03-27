@@ -2,7 +2,6 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createAsset } from '../api/assets'
-import { mockAssets } from '../data/mockAssets'
 import type { AssetStatus } from '../types/asset'
 
 type FormState = {
@@ -43,20 +42,8 @@ export function AddAsset() {
     try {
       const created = await createAsset(payload)
       navigate(`/assets/${created.id}`)
-    } catch {
-      const fallbackId = Math.max(...mockAssets.map((item) => item.id)) + 1
-      mockAssets.push({
-        id: fallbackId,
-        name: payload.name,
-        type: payload.type,
-        location: payload.location,
-        latitude: payload.latitude,
-        longitude: payload.longitude,
-        status: payload.status,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      })
-      navigate(`/assets/${fallbackId}`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to create asset')
     } finally {
       setIsSaving(false)
     }

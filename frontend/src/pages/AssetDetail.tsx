@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getAssetById, getAssetQrUrl, updateAssetStatus } from '../api/assets'
-import { mockAssets } from '../data/mockAssets'
 import { StatusPill } from '../components/StatusPill'
 import type { Asset, AssetStatus } from '../types/asset'
 
@@ -9,7 +8,7 @@ export function AssetDetail() {
   const { id } = useParams<{ id: string }>()
   const assetId = Number(id)
   const [asset, setAsset] = useState<Asset | null>(null)
-  const [isUsingMock, setIsUsingMock] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [isUpdating, setIsUpdating] = useState(false)
 
   useEffect(() => {
@@ -22,12 +21,11 @@ export function AssetDetail() {
         const data = await getAssetById(assetId)
         if (!mounted) return
         setAsset(data)
-        setIsUsingMock(false)
-      } catch {
+        setError(null)
+      } catch (err) {
         if (!mounted) return
-        const local = mockAssets.find((item) => item.id === assetId) ?? null
-        setAsset(local)
-        setIsUsingMock(true)
+        setAsset(null)
+        setError(err instanceof Error ? err.message : 'Failed to load asset')
       }
     }
 
@@ -51,23 +49,9 @@ export function AssetDetail() {
     try {
       const updated = await updateAssetStatus(asset.id, status)
       setAsset(updated)
-      setIsUsingMock(false)
-    } catch {
-      setAsset((prev) =>
-        prev
-          ? {
-              ...prev,
-              status,
-              updated_at: new Date().toISOString(),
-            }
-          : prev,
-      )
-      const local = mockAssets.find((item) => item.id === asset.id)
-      if (local) {
-        local.status = status
-        local.updated_at = new Date().toISOString()
-      }
-      setIsUsingMock(true)
+      setError(null)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update asset status')
     } finally {
       setIsUpdating(false)
     }
@@ -77,7 +61,9 @@ export function AssetDetail() {
     return (
       <section className="card p-8">
         <h2 className="text-xl font-semibold text-ink-900">Asset Not Found</h2>
-        <p className="mt-2 text-ink-600">No asset exists with the requested id.</p>
+        <p className="mt-2 text-ink-600">
+          {error ?? 'No asset exists with the requested id.'}
+        </p>
         <Link className="mt-4 inline-block font-semibold text-ink-700 underline" to="/">
           Back to Dashboard
         </Link>
@@ -96,11 +82,7 @@ export function AssetDetail() {
           <StatusPill status={asset.status} />
         </div>
 
-        {isUsingMock ? (
-          <p className="mt-4 rounded-lg bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-800">
-            Backend unavailable, updates are currently local/demo only.
-          </p>
-        ) : null}
+        {error ? <p className="mt-4 text-sm font-semibold text-signal-bad">{error}</p> : null}
 
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
           <Detail label="Type" value={asset.type} />

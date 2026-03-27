@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAssets } from '../api/assets'
-import { mockAssets } from '../data/mockAssets'
 import { StatCard } from '../components/StatCard'
 import { StatusPill } from '../components/StatusPill'
 import type { Asset } from '../types/asset'
 
 export function Dashboard() {
   const [assets, setAssets] = useState<Asset[]>([])
-  const [isUsingMock, setIsUsingMock] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let mounted = true
@@ -18,11 +17,11 @@ export function Dashboard() {
         const data = await getAssets()
         if (!mounted) return
         setAssets(data)
-        setIsUsingMock(false)
-      } catch {
+        setError(null)
+      } catch (err) {
         if (!mounted) return
-        setAssets(mockAssets)
-        setIsUsingMock(true)
+        setAssets([])
+        setError(err instanceof Error ? err.message : 'Failed to load assets')
       }
     }
 
@@ -63,11 +62,7 @@ export function Dashboard() {
       <div className="card overflow-hidden">
         <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
           <h2 className="text-xl font-semibold text-ink-900">Recently Updated Assets</h2>
-          {isUsingMock ? (
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
-              Backend Offline: Showing Demo Data
-            </span>
-          ) : null}
+          {error ? <span className="text-xs font-semibold text-signal-bad">{error}</span> : null}
         </div>
 
         <div className="overflow-x-auto">

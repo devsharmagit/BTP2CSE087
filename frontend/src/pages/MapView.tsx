@@ -7,7 +7,6 @@ import markerIcon from 'leaflet/dist/images/marker-icon.png'
 import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 import 'leaflet/dist/leaflet.css'
 import { getAssets } from '../api/assets'
-import { mockAssets } from '../data/mockAssets'
 import { StatusPill } from '../components/StatusPill'
 import type { Asset } from '../types/asset'
 
@@ -23,7 +22,7 @@ const icon = L.icon({
 
 export function MapView() {
   const [assets, setAssets] = useState<Asset[]>([])
-  const [isUsingMock, setIsUsingMock] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let mounted = true
@@ -33,11 +32,11 @@ export function MapView() {
         const data = await getAssets()
         if (!mounted) return
         setAssets(data)
-        setIsUsingMock(false)
-      } catch {
+        setError(null)
+      } catch (err) {
         if (!mounted) return
-        setAssets(mockAssets)
-        setIsUsingMock(true)
+        setAssets([])
+        setError(err instanceof Error ? err.message : 'Failed to load assets')
       }
     }
 
@@ -60,11 +59,7 @@ export function MapView() {
     <section className="space-y-4">
       <div className="card flex items-center justify-between p-4">
         <h2 className="text-xl font-semibold text-ink-900">Map View</h2>
-        {isUsingMock ? (
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
-            Backend Offline: Showing Demo Data
-          </span>
-        ) : null}
+        {error ? <span className="text-xs font-semibold text-signal-bad">{error}</span> : null}
       </div>
 
       <div className="card h-[65vh] overflow-hidden">
