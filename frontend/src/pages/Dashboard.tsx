@@ -39,15 +39,14 @@ export function Dashboard() {
     return { total, damaged, underRepair }
   }, [assets])
 
-  const recent = useMemo(
+  const allAssetsSorted = useMemo(
     () =>
       [...assets]
         .sort((a, b) => {
           const aDate = new Date(a.updated_at ?? a.created_at ?? 0).getTime()
           const bDate = new Date(b.updated_at ?? b.created_at ?? 0).getTime()
           return bDate - aDate
-        })
-        .slice(0, 6),
+        }),
     [assets],
   )
 
@@ -61,13 +60,15 @@ export function Dashboard() {
 
       <div className="card overflow-hidden">
         <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-          <h2 className="text-xl font-semibold text-ink-900">Recently Updated Assets</h2>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <h2 className="text-xl font-semibold text-ink-900">All Assets</h2>
+          </div>
           {error ? <span className="text-xs font-semibold text-signal-bad">{error}</span> : null}
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-auto max-h-[60vh]">
           <table className="min-w-full divide-y divide-ink-100 text-left text-sm">
-            <thead className="bg-ink-50/70">
+            <thead className="bg-ink-50/70 sticky top-0 z-10">
               <tr>
                 <th className="px-5 py-3 font-semibold text-ink-700">Asset</th>
                 <th className="px-5 py-3 font-semibold text-ink-700">Type</th>
@@ -77,8 +78,8 @@ export function Dashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100 bg-white">
-              {recent.map((asset) => (
-                <tr key={asset.id}>
+              {allAssetsSorted.map((asset) => (
+                <tr key={asset.id} className="hover:bg-ink-50/50 transition-colors">
                   <td className="px-5 py-3 font-medium text-ink-900">{asset.name}</td>
                   <td className="px-5 py-3 text-ink-700">{asset.type}</td>
                   <td className="px-5 py-3 text-ink-600">{asset.location}</td>

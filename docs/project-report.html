@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Public Assets Tracking System - Project Report</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #172033;
+        background: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11.5px;
+        line-height: 1.55;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #111827;
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 34px;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin: 28px 0 10px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #d8e0ea;
+        font-size: 19px;
+      }
+
+      h3 {
+        margin: 18px 0 8px;
+        font-size: 14px;
+      }
+
+      p {
+        margin: 0 0 9px;
+      }
+
+      ul,
+      ol {
+        margin: 7px 0 12px 18px;
+        padding: 0;
+      }
+
+      li {
+        margin: 3px 0;
+      }
+
+      table {
+        width: 100%;
+        margin: 10px 0 16px;
+        border-collapse: collapse;
+        page-break-inside: avoid;
+      }
+
+      th,
+      td {
+        border: 1px solid #d8e0ea;
+        padding: 6px 7px;
+        vertical-align: top;
+      }
+
+      th {
+        background: #eff4f8;
+        color: #1f2937;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      code {
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: #eef2f7;
+        color: #111827;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10.5px;
+      }
+
+      pre {
+        margin: 10px 0 16px;
+        padding: 10px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        border: 1px solid #d8e0ea;
+        border-radius: 8px;
+        background: #f8fafc;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10px;
+        line-height: 1.45;
+        page-break-inside: avoid;
+      }
+
+      .cover {
+        min-height: 820px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        page-break-after: always;
+      }
+
+      .cover-rule {
+        width: 82px;
+        height: 5px;
+        margin: 0 0 22px;
+        background: #0f8b6d;
+      }
+
+      .subtitle {
+        max-width: 680px;
+        margin-bottom: 28px;
+        color: #4b5563;
+        font-size: 15px;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        max-width: 690px;
+        margin-top: 20px;
+      }
+
+      .meta-box {
+        min-height: 70px;
+        padding: 12px;
+        border: 1px solid #d8e0ea;
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+
+      .meta-label {
+        margin-bottom: 4px;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .meta-value {
+        color: #111827;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .note {
+        margin: 12px 0;
+        padding: 10px 12px;
+        border-left: 4px solid #146ca4;
+        background: #f1f7fb;
+      }
+
+      .success {
+        border-left-color: #0f8b6d;
+        background: #effaf6;
+      }
+
+      .warning {
+        border-left-color: #ea7317;
+        background: #fff7ed;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .small {
+        color: #4b5563;
+        font-size: 10.5px;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: #e7f6f1;
+        color: #0f6f58;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="cover">
+      <div class="cover-rule"></div>
+      <h1>Public Assets Tracking System</h1>
+      <p class="subtitle">
+        Detailed project report covering the complete application architecture,
+        frontend and backend technologies, database design, API contract, dataset,
+        workflows, dependencies, setup process, current implementation status, and
+        future scope.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Project Type</div>
+          <div class="meta-value">Full-stack public asset management web app</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Prepared On</div>
+          <div class="meta-value">17 April 2026</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Repository</div>
+          <div class="meta-value">digital-asset-tracking-system</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Main Stack</div>
+          <div class="meta-value">React, Vite, Tailwind CSS, Flask, SQLite</div>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top: 34px;">
+        Student, college, roll number, and guide details can be added to this
+        page if required for submission.
+      </p>
+    </section>
+
+    <h2>1. Executive Summary</h2>
+    <p>
+      The Public Assets Tracking System is a minor-project style full-stack web
+      application for registering, locating, viewing, and maintaining public
+      infrastructure assets such as street lights, benches, utility poles, and
+      similar city assets. It provides a dashboard for overview statistics, a map
+      view for geographic tracking, a form for creating new assets, and an asset
+      detail page for QR-code access and status updates.
+    </p>
+    <p>
+      The system is split into a React frontend and a Flask backend. The frontend
+      communicates with backend REST APIs and displays data using typed TypeScript
+      models. The backend stores data in a SQLite database through SQLAlchemy and
+      generates QR codes dynamically using the Python <code>qrcode</code> package.
+    </p>
+
+    <div class="note success">
+      <strong>Current project status:</strong> the repository contains a working
+      backend API, frontend UI, SQLite database, mock frontend data, map rendering,
+      QR-code generation, and status update workflow.
+    </div>
+
+    <h2>2. Objectives</h2>
+    <ul>
+      <li>Maintain a digital register of public assets with name, type, location, coordinates, and status.</li>
+      <li>Allow city workers or administrators to add new asset records from a browser.</li>
+      <li>Show all stored assets on an interactive geographic map.</li>
+      <li>Track maintenance status using defined states: working, damaged, and under repair.</li>
+      <li>Generate a unique QR code for every asset so field users can open asset details quickly.</li>
+      <li>Provide quick dashboard counts for total assets, damaged assets, and assets under repair.</li>
+    </ul>
+
+    <h2>3. Project Structure</h2>
+    <pre>digital-asset-tracking-system/
+├── README.md
+├── backend/
+│   ├── app.py
+│   ├── routes.py
+│   ├── models.py
+│   ├── requirements.txt
+│   └── assets.db
+├── frontend/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.ts
+│   ├── tailwind.config.js
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   └── src/
+│       ├── App.tsx
+│       ├── main.tsx
+│       ├── index.css
+│       ├── api/assets.ts
+│       ├── components/StatCard.tsx
+│       ├── components/StatusPill.tsx
+│       ├── data/mockAssets.ts
+│       ├── pages/AddAsset.tsx
+│       ├── pages/AssetDetail.tsx
+│       ├── pages/Dashboard.tsx
+│       └── pages/MapView.tsx
+└── docs/
+    ├── project-report.html
+    └── project-report.pdf</pre>
+
+    <h2>4. Technology Stack</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Purpose in Project</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Frontend Framework</td>
+          <td>React 19.2.4</td>
+          <td>Builds reusable UI components and page-level views.</td>
+        </tr>
+        <tr>
+          <td>Frontend Language</td>
+          <td>TypeScript 5.9.3</td>
+          <td>Provides typed asset models, payloads, and safer frontend API usage.</td>
+        </tr>
+        <tr>
+          <td>Build Tool</td>
+          <td>Vite 8.0.3</td>
+          <td>Runs the development server and production build process.</td>
+        </tr>
+        <tr>
+          <td>Routing</td>
+          <td>React Router DOM 7.13.2</td>
+          <td>Handles dashboard, map, add asset, detail, and fallback routes.</td>
+        </tr>
+        <tr>
+          <td>Styling</td>
+          <td>Tailwind CSS 3.4.17, PostCSS, Autoprefixer</td>
+          <td>Provides utility CSS, theme colors, typography, layout, and responsive styling.</td>
+        </tr>
+        <tr>
+          <td>Mapping</td>
+          <td>Leaflet 1.9.4 and React Leaflet 5.0.0</td>
+          <td>Displays asset coordinates as map markers using OpenStreetMap tiles.</td>
+        </tr>
+        <tr>
+          <td>Backend Framework</td>
+          <td>Flask</td>
+          <td>Provides the REST API and application entry point.</td>
+        </tr>
+        <tr>
+          <td>Backend Database Layer</td>
+          <td>Flask-SQLAlchemy</td>
+          <td>Defines and manages the asset database model.</td>
+        </tr>
+        <tr>
+          <td>Database</td>
+          <td>SQLite</td>
+          <td>Stores asset records locally in <code>backend/assets.db</code>.</td>
+        </tr>
+        <tr>
+          <td>QR Codes</td>
+          <td>qrcode[pil]</td>
+          <td>Generates PNG QR codes that point to frontend asset detail URLs.</td>
+        </tr>
+        <tr>
+          <td>CORS</td>
+          <td>Flask-CORS</td>
+          <td>Allows the React frontend to call the Flask API during development.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Runtime Environment Observed Locally</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Version / Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Python</td>
+          <td>3.13.3</td>
+        </tr>
+        <tr>
+          <td>Node.js</td>
+          <td>22.14.0</td>
+        </tr>
+        <tr>
+          <td>npm</td>
+          <td>11.6.2</td>
+        </tr>
+        <tr>
+          <td>SQLite database file</td>
+          <td><code>backend/assets.db</code>, 8 KB, SQLite 3.x format</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Frontend Details</h2>
+    <h3>6.1 Frontend Responsibilities</h3>
+    <ul>
+      <li>Display dashboard cards for total, damaged, and under-repair assets.</li>
+      <li>Render a recent-assets table sorted by latest update time.</li>
+      <li>Render assets on a Leaflet map using latitude and longitude.</li>
+      <li>Provide a form for creating new assets.</li>
+      <li>Show detailed information for a selected asset.</li>
+      <li>Display QR-code images received from the backend.</li>
+      <li>Allow users to update the status of an asset.</li>
+    </ul>
+
+    <h3>6.2 Frontend Routes</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Component</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/</code></td>
+          <td><code>Dashboard</code></td>
+          <td>Shows summary statistics and recently updated assets.</td>
+        </tr>
+        <tr>
+          <td><code>/map</code></td>
+          <td><code>MapView</code></td>
+          <td>Shows assets as markers on a Leaflet/OpenStreetMap map.</td>
+        </tr>
+        <tr>
+          <td><code>/assets/new</code></td>
+          <td><code>AddAsset</code></td>
+          <td>Allows a user to create a new asset record.</td>
+        </tr>
+        <tr>
+          <td><code>/assets/:id</code></td>
+          <td><code>AssetDetail</code></td>
+          <td>Shows asset details, QR code, and status update buttons.</td>
+        </tr>
+        <tr>
+          <td><code>*</code></td>
+          <td>Fallback route</td>
+          <td>Displays a page-not-found message for unsupported frontend routes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>6.3 Frontend API Client</h3>
+    <p>
+      The file <code>frontend/src/api/assets.ts</code> centralizes all API calls.
+      It reads the backend URL from <code>VITE_API_BASE_URL</code> and falls back
+      to <code>http://127.0.0.1:5001</code>. The helper function wraps
+      <code>fetch</code>, sends JSON headers, parses JSON responses, and converts
+      API errors into JavaScript <code>Error</code> objects.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Function</th>
+          <th>Backend Call</th>
+          <th>Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>getAssets()</code></td>
+          <td><code>GET /assets</code></td>
+          <td>Loads all assets for dashboard and map pages.</td>
+        </tr>
+        <tr>
+          <td><code>getAssetById(id)</code></td>
+          <td><code>GET /assets/:id</code></td>
+          <td>Loads a single asset for the detail page.</td>
+        </tr>
+        <tr>
+          <td><code>createAsset(payload)</code></td>
+          <td><code>POST /assets</code></td>
+          <td>Creates a new asset from the Add Asset form.</td>
+        </tr>
+        <tr>
+          <td><code>updateAssetStatus(id, status)</code></td>
+          <td><code>PUT /assets/:id</code></td>
+          <td>Updates the maintenance status of an asset.</td>
+        </tr>
+        <tr>
+          <td><code>getAssetQrUrl(id)</code></td>
+          <td><code>GET /assets/:id/qr</code></td>
+          <td>Builds the image URL for backend-generated QR code PNGs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>6.4 Frontend Type Definitions</h3>
+    <pre>type AssetStatus = 'working' | 'damaged' | 'under_repair'
+
+interface Asset {
+  id: number
+  name: string
+  type: string
+  location: string
+  latitude: number
+  longitude: number
+  status: AssetStatus
+  created_at?: string
+  updated_at?: string
+}</pre>
+
+    <h3>6.5 Main Frontend Files</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>frontend/src/App.tsx</code></td>
+          <td>Main shell, navigation, routes, and page layout.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/pages/Dashboard.tsx</code></td>
+          <td>Loads assets, computes dashboard statistics, and shows a recent-assets table.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/pages/MapView.tsx</code></td>
+          <td>Loads assets, computes map center, and displays Leaflet markers with popups.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/pages/AddAsset.tsx</code></td>
+          <td>Handles asset creation form state, submission, and navigation to the new asset.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/pages/AssetDetail.tsx</code></td>
+          <td>Loads one asset, displays details, shows QR code, and updates status.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/components/StatCard.tsx</code></td>
+          <td>Reusable dashboard statistic card.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/components/StatusPill.tsx</code></td>
+          <td>Reusable visual label for asset status values.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/src/index.css</code></td>
+          <td>Global CSS imports, Tailwind layers, body styling, card class, status-pill class.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/tailwind.config.js</code></td>
+          <td>Theme colors, custom fonts, shadows, and grid background configuration.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7. Backend Details</h2>
+    <h3>7.1 Backend Responsibilities</h3>
+    <ul>
+      <li>Create and configure the Flask application.</li>
+      <li>Enable CORS for frontend-backend communication.</li>
+      <li>Connect SQLAlchemy to the SQLite database.</li>
+      <li>Create database tables automatically with <code>db.create_all()</code>.</li>
+      <li>Expose REST endpoints for listing, creating, viewing, and updating assets.</li>
+      <li>Validate required fields, asset status values, and coordinate values.</li>
+      <li>Generate QR-code PNG images for asset detail URLs.</li>
+    </ul>
+
+    <h3>7.2 Backend Entry Point</h3>
+    <p>
+      <code>backend/app.py</code> defines <code>create_app()</code>, configures
+      <code>SQLALCHEMY_DATABASE_URI</code> as <code>sqlite:///backend/assets.db</code>,
+      disables SQLAlchemy modification tracking, enables CORS, registers the
+      asset blueprint, exposes a root health endpoint, and starts the app on
+      <code>0.0.0.0</code>. The default port is <code>5001</code>, with override
+      support through the <code>PORT</code> environment variable.
+    </p>
+
+    <h3>7.3 Backend Dependencies</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Dependency</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>flask</code></td>
+          <td>Python web framework for routing and JSON responses.</td>
+        </tr>
+        <tr>
+          <td><code>flask-cors</code></td>
+          <td>Allows cross-origin requests from the frontend development server.</td>
+        </tr>
+        <tr>
+          <td><code>flask-sqlalchemy</code></td>
+          <td>ORM integration between Flask and SQLite.</td>
+        </tr>
+        <tr>
+          <td><code>qrcode[pil]</code></td>
+          <td>Generates QR-code image files using Pillow support.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>7.4 API Endpoints</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Request</th>
+          <th>Response / Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GET</td>
+          <td><code>/</code></td>
+          <td>None</td>
+          <td>Returns health JSON: API is running.</td>
+        </tr>
+        <tr>
+          <td>GET</td>
+          <td><code>/assets</code></td>
+          <td>None</td>
+          <td>Returns all assets sorted by latest <code>updated_at</code> first.</td>
+        </tr>
+        <tr>
+          <td>POST</td>
+          <td><code>/assets</code></td>
+          <td>JSON body with name, type, location, latitude, longitude, status.</td>
+          <td>Creates an asset and returns the new asset with status code 201.</td>
+        </tr>
+        <tr>
+          <td>GET</td>
+          <td><code>/assets/&lt;asset_id&gt;</code></td>
+          <td>Asset ID in URL.</td>
+          <td>Returns asset JSON or 404 if not found.</td>
+        </tr>
+        <tr>
+          <td>PUT</td>
+          <td><code>/assets/&lt;asset_id&gt;</code></td>
+          <td>JSON body containing <code>status</code>.</td>
+          <td>Updates status and returns updated asset JSON.</td>
+        </tr>
+        <tr>
+          <td>GET</td>
+          <td><code>/assets/&lt;asset_id&gt;/qr</code></td>
+          <td>Asset ID in URL.</td>
+          <td>Generates and returns a PNG QR code image.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>7.5 Backend Validation Rules</h3>
+    <ul>
+      <li>Required create fields: <code>name</code>, <code>type</code>, <code>location</code>, <code>latitude</code>, <code>longitude</code>, and <code>status</code>.</li>
+      <li>Allowed status values: <span class="pill">working</span> <span class="pill">damaged</span> <span class="pill">under_repair</span>.</li>
+      <li>Latitude and longitude must be valid numeric values.</li>
+      <li>Missing fields return HTTP 400 with a message listing missing fields.</li>
+      <li>Invalid status returns HTTP 400 with the valid status list.</li>
+      <li>Unknown asset IDs return HTTP 404 with <code>{"error": "Asset not found"}</code>.</li>
+    </ul>
+
+    <h2>8. Database and Dataset</h2>
+    <h3>8.1 Database Used</h3>
+    <p>
+      The project uses SQLite as its database. The database file is stored inside
+      the repository at <code>backend/assets.db</code>. SQLAlchemy creates and
+      interacts with one main table named <code>assets</code>.
+    </p>
+
+    <h3>8.2 Asset Model</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>Type</th>
+          <th>Required</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>id</code></td>
+          <td>Integer primary key</td>
+          <td>Yes</td>
+          <td>Unique identifier for each asset.</td>
+        </tr>
+        <tr>
+          <td><code>name</code></td>
+          <td>String(120)</td>
+          <td>Yes</td>
+          <td>Name of the asset.</td>
+        </tr>
+        <tr>
+          <td><code>type</code></td>
+          <td>String(80)</td>
+          <td>Yes</td>
+          <td>Asset category, such as Street Light, Bench, or Pole.</td>
+        </tr>
+        <tr>
+          <td><code>location</code></td>
+          <td>String(255)</td>
+          <td>Yes</td>
+          <td>Human-readable location description.</td>
+        </tr>
+        <tr>
+          <td><code>latitude</code></td>
+          <td>Float</td>
+          <td>Yes</td>
+          <td>Geographic latitude used for map markers.</td>
+        </tr>
+        <tr>
+          <td><code>longitude</code></td>
+          <td>Float</td>
+          <td>Yes</td>
+          <td>Geographic longitude used for map markers.</td>
+        </tr>
+        <tr>
+          <td><code>status</code></td>
+          <td>String(30)</td>
+          <td>Yes</td>
+          <td>Maintenance status, defaulting to working.</td>
+        </tr>
+        <tr>
+          <td><code>created_at</code></td>
+          <td>DateTime</td>
+          <td>Yes</td>
+          <td>Timestamp when the asset record was created.</td>
+        </tr>
+        <tr>
+          <td><code>updated_at</code></td>
+          <td>DateTime</td>
+          <td>Yes</td>
+          <td>Timestamp automatically updated when the row changes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>8.3 SQLite Schema</h3>
+    <pre>CREATE TABLE assets (
+  id INTEGER NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  type VARCHAR(80) NOT NULL,
+  location VARCHAR(255) NOT NULL,
+  latitude FLOAT NOT NULL,
+  longitude FLOAT NOT NULL,
+  status VARCHAR(30) NOT NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id)
+);</pre>
+
+    <h3>8.4 Current Dataset in SQLite</h3>
+    <p>
+      The current database contains 2 asset records. Status summary:
+      1 working, 0 damaged, and 1 under repair.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Latitude</th>
+          <th>Longitude</th>
+          <th>Status</th>
+          <th>Created At</th>
+          <th>Updated At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Street Light 12</td>
+          <td>Street Light</td>
+          <td>Sector 4</td>
+          <td>28.6139</td>
+          <td>77.209</td>
+          <td>under_repair</td>
+          <td>2026-03-27 05:10:23.978112</td>
+          <td>2026-03-27 05:10:24.008679</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>bench</td>
+          <td>bench</td>
+          <td>Japanese Park</td>
+          <td>28.467849</td>
+          <td>77.504746</td>
+          <td>working</td>
+          <td>2026-03-27 05:23:32.704402</td>
+          <td>2026-03-27 08:17:03.702494</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>8.5 Mock Frontend Dataset</h3>
+    <p>
+      The frontend also contains <code>frontend/src/data/mockAssets.ts</code>.
+      This file defines three mock assets for demonstration or fallback/reference
+      purposes. The current UI calls the backend API rather than relying on this
+      mock file for dashboard and map data.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Coordinates</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Central Park Street Light 12</td>
+          <td>Street Light</td>
+          <td>Central Park, Sector 4</td>
+          <td>28.6139, 77.209</td>
+          <td>working</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Bus Stop Bench A3</td>
+          <td>Bench</td>
+          <td>City Bus Hub Gate 2</td>
+          <td>28.6195, 77.221</td>
+          <td>damaged</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Utility Pole 45-B</td>
+          <td>Pole</td>
+          <td>Old Market Road</td>
+          <td>28.6056, 77.1984</td>
+          <td>under_repair</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>9. Application Workflow</h2>
+    <h3>9.1 Asset Creation Flow</h3>
+    <ol>
+      <li>User opens <code>/assets/new</code> in the frontend.</li>
+      <li>User enters name, type, location, latitude, longitude, and initial status.</li>
+      <li>Frontend converts latitude and longitude from string input to numbers.</li>
+      <li>Frontend sends <code>POST /assets</code> with JSON body.</li>
+      <li>Backend validates fields, validates status, converts coordinates to floats, and stores the row.</li>
+      <li>Backend returns the created asset with HTTP 201.</li>
+      <li>Frontend redirects to <code>/assets/:id</code> for the newly created asset.</li>
+    </ol>
+
+    <h3>9.2 Map Viewing Flow</h3>
+    <ol>
+      <li>User opens <code>/map</code>.</li>
+      <li>Frontend calls <code>GET /assets</code>.</li>
+      <li>Frontend computes the map center by averaging all asset coordinates.</li>
+      <li>Leaflet renders OpenStreetMap tiles and one marker per asset.</li>
+      <li>Marker popups show asset name, location, status, and link to asset detail.</li>
+    </ol>
+
+    <h3>9.3 QR Code Flow</h3>
+    <ol>
+      <li>User opens an asset detail page.</li>
+      <li>Frontend builds the QR image URL using <code>/assets/:id/qr</code>.</li>
+      <li>Backend finds the asset and builds a frontend detail URL using <code>FRONTEND_BASE_URL</code>, defaulting to <code>http://localhost:5173</code>.</li>
+      <li>Backend generates a QR PNG in memory and returns it with MIME type <code>image/png</code>.</li>
+      <li>The browser displays the QR image on the asset detail page.</li>
+    </ol>
+
+    <h2>10. Configuration and Environment Variables</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Used By</th>
+          <th>Default</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>PORT</code></td>
+          <td>Backend</td>
+          <td><code>5001</code></td>
+          <td>Controls the Flask server port.</td>
+        </tr>
+        <tr>
+          <td><code>FRONTEND_BASE_URL</code></td>
+          <td>Backend QR route</td>
+          <td><code>http://localhost:5173</code></td>
+          <td>Base URL encoded into generated QR codes.</td>
+        </tr>
+        <tr>
+          <td><code>VITE_API_BASE_URL</code></td>
+          <td>Frontend</td>
+          <td><code>http://127.0.0.1:5001</code></td>
+          <td>Backend API base URL used by the React app.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>11. Setup and Execution</h2>
+    <h3>11.1 Backend Setup</h3>
+    <pre>cd backend
+pip install -r requirements.txt
+python app.py</pre>
+    <p>
+      The backend starts on port <code>5001</code> unless a different
+      <code>PORT</code> is provided.
+    </p>
+
+    <h3>11.2 Frontend Setup</h3>
+    <pre>cd frontend
+npm install
+npm run dev</pre>
+    <p>
+      The Vite development server typically runs on <code>http://localhost:5173</code>.
+    </p>
+
+    <h3>11.3 Production Frontend Build</h3>
+    <pre>cd frontend
+npm run build</pre>
+    <p>
+      This runs TypeScript project build checks and then creates a Vite production
+      bundle in the frontend build output directory.
+    </p>
+
+    <h2>12. UI and Design Notes</h2>
+    <ul>
+      <li>The app uses a central shell with top navigation links for Dashboard, Map View, and Add Asset.</li>
+      <li>Tailwind classes define cards, status pills, responsive grids, and spacing.</li>
+      <li>The theme includes custom <code>ink</code> colors for neutral UI and <code>signal</code> colors for status indicators.</li>
+      <li>Status colors are mapped as green for working, red for damaged, and blue for under repair.</li>
+      <li>The UI uses Google font imports in CSS: Manrope, Space Grotesk, and IBM Plex Mono.</li>
+      <li>Leaflet's default marker images are imported explicitly so markers render correctly in the Vite app.</li>
+    </ul>
+
+    <h2>13. Security, Reliability, and Limitations</h2>
+    <h3>13.1 Current Strengths</h3>
+    <ul>
+      <li>Backend validates required fields and allowed status values.</li>
+      <li>Coordinates are converted and validated as numeric values before storage.</li>
+      <li>API errors are returned as clear JSON messages.</li>
+      <li>Frontend displays API errors in the relevant page area.</li>
+      <li>TypeScript models reduce frontend data-shape mistakes.</li>
+    </ul>
+
+    <h3>13.2 Current Limitations</h3>
+    <ul>
+      <li>No authentication or role-based access control is currently implemented.</li>
+      <li>No backend or frontend automated test suite is present in the repository.</li>
+      <li>The database is local SQLite, so it is simple but not designed for high-concurrency production use.</li>
+      <li>Only asset status can be updated after creation; editing all asset fields is not implemented.</li>
+      <li>No image upload or document attachment support exists yet.</li>
+      <li>QR codes are generated on demand and not stored as files.</li>
+      <li>Asset categories are free-text values, so inconsistent capitalization can occur.</li>
+    </ul>
+
+    <h2>14. Testing and Quality Tooling</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool / Script</th>
+          <th>Location</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>npm run build</code></td>
+          <td><code>frontend/package.json</code></td>
+          <td>Runs TypeScript build and Vite production build.</td>
+        </tr>
+        <tr>
+          <td><code>npm run lint</code></td>
+          <td><code>frontend/package.json</code></td>
+          <td>Runs ESLint against frontend files.</td>
+        </tr>
+        <tr>
+          <td><code>eslint.config.js</code></td>
+          <td><code>frontend/</code></td>
+          <td>Uses JavaScript, TypeScript, React Hooks, and React Refresh ESLint presets.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note warning">
+      <strong>Testing note:</strong> the repository contains quality tooling but no
+      committed unit, integration, or end-to-end test files at the time this report
+      was prepared.
+    </div>
+
+    <h2>15. Future Scope</h2>
+    <ul>
+      <li>Add login and role-based permissions for administrators, maintenance workers, and viewers.</li>
+      <li>Add full asset editing, deletion, filtering, and search.</li>
+      <li>Add image upload for asset condition photos.</li>
+      <li>Add maintenance history so every status change is recorded with timestamp and user.</li>
+      <li>Add report export directly from the web UI.</li>
+      <li>Add mobile-friendly field-worker workflow and QR scanner integration.</li>
+      <li>Add category master data to avoid inconsistent asset type names.</li>
+      <li>Add automated tests for API routes, frontend rendering, and status update flows.</li>
+      <li>Move production deployments to PostgreSQL or another server-grade database if multi-user scale is required.</li>
+    </ul>
+
+    <h2>16. Conclusion</h2>
+    <p>
+      This project demonstrates a practical digital solution for managing public
+      infrastructure assets. It combines a modern React frontend, a lightweight
+      Flask REST API, local SQLite persistence, interactive maps, and QR-code
+      access into one clear workflow. The system is suitable as a college minor
+      project and provides a strong base for future improvements such as
+      authentication, richer maintenance records, image uploads, and production
+      deployment.
+    </p>
+  </body>
+</html>
